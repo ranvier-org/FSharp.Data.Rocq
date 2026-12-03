@@ -136,6 +136,67 @@ let main argv =
         command "docs-site" { docs }
         command "pack-artifacts" { pack }
 
+        command "check-release-tag" {
+            stage "verify release tag matches package version" {
+                let! tag = Arg.string "tag"
+
+                proc {
+                    let! version =
+                        cmd $"dotnet msbuild src/FSharp.Data.Rocq -getProperty:Version"
+                        |> Proc.text
+
+                    if tag <> "v" + version.Trim () then
+                        failwith (
+                            "Tag "
+                            + tag
+                            + " does not match package version "
+                            + version.Trim ()
+                        )
+                }
+            }
+        }
+
+        command "publish-artifacts" {
+            stage "push previously packaged NuGet artifacts" {
+                let! dry = Opt.flag "--dry-run"
+
+                proc {
+                    let! ctx = Proc.context
+
+                    let files =
+                        Directory.GetFiles (Path.Combine (ctx.WorkDir, "artifacts"), "*.nupkg")
+                        |> Array.sort
+
+                    if Array.isEmpty files then
+                        failwith "No NuGet artifacts to publish."
+
+                    for file in files do
+                        if dry then
+                            ctx.WriteLine (Path.GetFileName file)
+                        else
+                            let key = Environment.GetEnvironmentVariable "NUGET_API_KEY"
+
+                            if String.IsNullOrWhiteSpace key then
+                                failwith "NUGET_API_KEY is required for publishing."
+
+                            do!
+                                Cmd.exec
+                                    "dotnet"
+                                    [
+                                        "nuget"
+                                        "push"
+                                        file
+                                        "--source"
+                                        "https://api.nuget.org/v3/index.json"
+                                        "--skip-duplicate"
+                                        "--api-key"
+                                    ]
+                                |> Cmd.secretArg key
+                                |> Proc.run
+                }
+            }
+        }
+
         command "pack" {
             client
             pack
