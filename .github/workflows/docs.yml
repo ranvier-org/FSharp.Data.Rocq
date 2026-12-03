@@ -30,13 +30,13 @@ jobs:
           node-version: 24
 
       - name: Restore tools
-        run: dotnet tool restore
+        run: ./build.sh tools
 
       - name: Build the client bundle
-        run: bash navigator/build-client.sh
+        run: ./build.sh client
 
       - name: Build the documentation site
-        run: dotnet run --project docs/site -- build --strict
+        run: ./build.sh docs-site
         env:
           DOCS_BASE_URL: /FSharp.Data.Rocq/
 

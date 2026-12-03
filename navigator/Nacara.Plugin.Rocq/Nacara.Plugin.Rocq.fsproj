@@ -16,7 +16,7 @@
     </ItemGroup>
 
     <Target Name="RequireClientBundle" BeforeTargets="GenerateNuspec">
-        <Error Condition="!Exists('assets\navigator.js')" Text="assets\navigator.js is missing, so the package would ship no client. Run navigator/build-client.sh first." />
+        <Error Condition="!Exists('assets\navigator.js')" Text="assets\navigator.js is missing, so the package would ship no client. Run ./build.sh client first." />
     </Target>
 
     <Import Project="..\Packages.props" />

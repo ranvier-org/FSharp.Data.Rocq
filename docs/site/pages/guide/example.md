@@ -2,7 +2,7 @@
 title: The Tally project
 ---
 
-Tally is the small Rocq project behind every example here. It lives in `docs/site/example`, compiled with Rocq 9.1.0. Its `.glob` files and `facts.json` are committed, so the site builds without Rocq, and `generate.sh` recompiles it.
+Tally is the small Rocq project behind every example here. It lives in `docs/site/example`, compiled with Rocq 9.1.0. Its `.glob` files and `facts.json` are committed, so the site builds without Rocq, and `./build.sh fixtures example` recompiles it.
 
 | File | Module | On the site |
 |---|---|---|

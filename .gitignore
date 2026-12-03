@@ -3,7 +3,7 @@ obj/
 out/
 .idea/
 *.user
-# Compiled by fixtures/generate.sh and committed, since tests run without Rocq.
+# Compiled by the fixtures command and committed, since tests run without Rocq.
 !tests/FSharp.Data.Rocq.Tests/fixtures/**/*.glob
 tests/FSharp.Data.Rocq.Tests/fixtures/**/*.vo
 tests/FSharp.Data.Rocq.Tests/fixtures/**/*.vok
@@ -15,7 +15,7 @@ navigator/browser/node_modules/
 navigator/browser/test-results/
 navigator/browser/playwright-report/
 
-# Navigator client build output, rebuilt by navigator/build-client.sh.
+# Navigator client build output, rebuilt by ./build.sh client.
 navigator/Rocq.Navigator.Client/generated/
 navigator/Rocq.Navigator.Client/node_modules/
 navigator/Nacara.Plugin.Rocq/assets/navigator.js
@@ -25,7 +25,7 @@ navigator/Rocq.Navigator.Site/.nacara/
 # SageFs session state.
 .SageFs/
 
-# Navigator fixtures: compiled by fixtures/generate.sh, with the .glob files committed.
+# Navigator fixtures: compiled by the fixtures command, with the .glob files committed.
 !navigator/Rocq.Navigator.Tests/fixtures/**/*.glob
 navigator/Rocq.Navigator.Tests/fixtures/**/*.vo
 navigator/Rocq.Navigator.Tests/fixtures/**/*.vok
@@ -42,3 +42,6 @@ docs/site/example/**/*.vo
 docs/site/example/**/*.vok
 docs/site/example/**/*.vos
 docs/site/example/**/.*.aux
+
+.artifacts/
+/artifacts/*.nupkg

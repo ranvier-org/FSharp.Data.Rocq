@@ -7,11 +7,7 @@ It can also write the same data as JSON, for browsers and other languages.
 The [documentation site](https://ranvier-org.github.io/FSharp.Data.Rocq/) holds the guide, the comment syntax and a real example. To build it into `docs/site/output`:
 
 ```bash
-bash navigator/build-client.sh
-```
-
-```bash
-dotnet run --project docs/site -- build
+./build.sh docs
 ```
 
 ## Install
@@ -156,7 +152,7 @@ site builds without it, and shows no badges:
 dotnet run -- rocq-capture --rocq "rocq" --out facts.json
 ```
 
-Before building the plugin itself, run `navigator/build-client.sh`, which compiles the client bundle the plugin embeds.
+Before building the plugin itself, run `./build.sh client`, which compiles the client bundle the plugin embeds.
 
 **Minifying HTML:** default `Nuglify.minifyHtml` removes the comments that mark hydration roots. Cards, search, the settings
 and the right pane's Uses and Used by lists stop working, so the build fails with `rocq/hydration-markers-stripped`. Keep the
@@ -169,10 +165,10 @@ comments:
 The acceptance suite runs on the committed fixture:
 
 ```bash
-cd navigator/browser
-npm ci
-npm run site -- --strict
-npx playwright test
+./build.sh client
+./build.sh browser-deps
+./build.sh demo
+./build.sh browser-tests
 ```
 
 For a real project, build its site with `NAVIGATOR_BASE_URL=/sub/path/`. Then set `NAVIGATOR_SITE` to its output and
@@ -181,11 +177,11 @@ For a real project, build its site with `NAVIGATOR_BASE_URL=/sub/path/`. Then se
 ## Test
 
 ```bash
-dotnet run -c Release --project tests/FSharp.Data.Rocq.Tests
+./build.sh library-tests
 ```
 
 This runs against the committed fixture (`tests/FSharp.Data.Rocq.Tests/fixtures`), compiled with Rocq 9.1.0, and needs no Rocq.
-`fixtures/generate.sh` recompiles it. To add a real project:
+`./build.sh fixtures library` recompiles it. To add a real project:
 
 | Variable | Value |
 |---|---|
@@ -198,11 +194,7 @@ This runs against the committed fixture (`tests/FSharp.Data.Rocq.Tests/fixtures`
 Fantomas is pinned in `.config/dotnet-tools.json`, and its output differs between versions. Use the pinned one:
 
 ```bash
-dotnet tool restore
-```
-
-```bash
-dotnet fantomas --check src tests samples
+./build.sh format --dry-format
 ```
 
 ## Publish

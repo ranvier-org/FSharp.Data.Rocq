@@ -28,22 +28,17 @@ jobs:
           node-version: 24
 
       - name: Check formatting
-        run: |
-          dotnet tool restore
-          dotnet fantomas --check src tests samples
+        run: ./build.sh format --dry-format
 
       - name: Test
-        run: dotnet run -c Release --project tests/FSharp.Data.Rocq.Tests
+        run: ./build.sh library-tests
 
       # The plugin package embeds the bundle.
       - name: Build the client bundle
-        run: bash navigator/build-client.sh
+        run: ./build.sh client
 
       - name: Pack
-        run: |
-          for project in src/FSharp.Data.Rocq navigator/Rocq.Navigator.Shared navigator/Nacara.Plugin.Rocq; do
-            dotnet pack "$project" -c Release -o artifacts -p:ContinuousIntegrationBuild=true
-          done
+        run: ./build.sh pack-artifacts
 
       - name: Check the tag matches the package version
         if: startsWith(github.ref, 'refs/tags/v')
