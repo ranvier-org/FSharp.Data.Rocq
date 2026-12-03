@@ -589,7 +589,7 @@ The project and navigator.json come from the plugin's options. The project must 
                     |> Registry.onPagesRouted (fun context ->
                         context.Diagnostics.Add (
                             Diagnostic.warning "client-missing" "The site was built with no client bundle"
-                            |> Diagnostic.withHint "Run navigator/build-client.sh and rebuild; the pages read without it"
+                            |> Diagnostic.withHint "Run ./build.sh client and rebuild; the pages read without it"
                         ))
 
     /// <summary>The plugin itself: the page format, assets, data files, colouring for <c>rocq</c> and <c>coq</c> fences, and <c>rocq-capture</c>. The collection produces the pages.</summary>

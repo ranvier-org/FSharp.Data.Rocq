@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="Build/Build.fsproj" />
   <Folder Name="/src/">
     <Project Path="src/FSharp.Data.Rocq/FSharp.Data.Rocq.fsproj" />
     <Project Path="src/FSharp.Data.Rocq.Cli/FSharp.Data.Rocq.Cli.fsproj" />

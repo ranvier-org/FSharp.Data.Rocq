@@ -26,38 +26,33 @@ jobs:
           node-version: 24
 
       - name: Restore tools
-        run: dotnet tool restore
+        run: ./build.sh tools
 
       - name: Check formatting
-        run: dotnet fantomas --check navigator docs/site
+        run: ./build.sh format --dry-format
 
       # The plugin embeds the bundle, and `dotnet build` does not compile the client-only code.
       - name: Build the client bundle
-        run: bash navigator/build-client.sh
+        run: ./build.sh client
 
       - name: Install browser test dependencies
-        working-directory: navigator/browser
-        run: |
-          npm ci --no-audit --no-fund
-          npx playwright install --with-deps chromium
+        run: ./build.sh browser-deps
 
       # build-site.mjs sets the subpath base URL from Node.
       - name: Build the demo site over the fixture
-        working-directory: navigator/browser
-        run: node build-site.mjs --strict
+        run: ./build.sh demo
 
       # Runs every example the pages quote, under a subpath, and checks every link.
       - name: Build the documentation site
-        run: dotnet run --project docs/site -- build --strict
+        run: ./build.sh docs-site
         env:
           DOCS_BASE_URL: /FSharp.Data.Rocq/
 
       - name: Run the .NET tests
-        run: dotnet run -c Release --project navigator/Rocq.Navigator.Tests
+        run: ./build.sh navigator-tests
 
       - name: Run Playwright
-        working-directory: navigator/browser
-        run: npx playwright test
+        run: ./build.sh browser-tests
 
       - name: Upload the Playwright results
         if: failure()

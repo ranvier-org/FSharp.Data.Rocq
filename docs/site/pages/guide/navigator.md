@@ -99,7 +99,7 @@ Qed.
 The plugin embeds its client bundle. A build from this repository needs the bundle first, and the script compiles it with [Fickl](https://github.com/shayanhabibi/fickl):
 
 ```bash
-bash navigator/build-client.sh
+./build.sh client
 ```
 
 ## Minifying HTML
